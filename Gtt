@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warframe Info Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1b1b2f;
+      color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #3a3a5c;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #fff;
+    }
+    .search-bar {
+      margin: 15px auto;
+      text-align: center;
+    }
+    .search-bar input {
+      padding: 8px;
+      width: 300px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background-color: #2a2a4a;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #444;
+      text-align: center;
+    }
+    th {
+      background-color: #444477;
+    }
+    tr:hover {
+      background-color: #5555aa;
+    }
+    .checkbox {
+      transform: scale(1.2);
+    }
+    img {
+      border-radius: 4px;
+    }
+    @media (max-width: 768px) {
+      .search-bar input {
+        width: 80%;
+      }
+      table, th, td {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Warframe Info Hub</h1>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Rechercher une Warframe..." onkeyup="filterTable()">
+  </div>
+
+  <table id="warframeTable">
+    <thead>
+      <tr>
+        <th>Warframe</th>
+        <th>Type</th>
+        <th>Obtention</th>
+        <th>Sources</th>
+        <th>Déjà obtenu</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- Classiques incontournables -->
+      <tr>
+        <td style="display:flex; align-items:center; gap:6px;">
+          <img src="https://static.wikia.nocookie.net/warframe/images/2/29/Excalibur.png" alt="Excalibur" width="50">
+          Excalibur
+        </td>
+        <td>Classique</td>
+        <td>Boss & fabrication</td>
+        <td>Lech Kril (Mars)</td>
+        <td><input type="checkbox" class="checkbox"></td>
+      </tr>
+
+      <tr>
+        <td style="display:flex; align-items:center; gap:6px;">
+          <img src="https://static.wikia.nocookie.net/warframe/images/7/71/Volt.png" alt="Volt" width="50">
+          Volt
+        </td>
+        <td>Classique</td>
+        <td>Dojo de Clan + fabrication</td>
+        <td>Dojo de Clan</td>
+        <td><input type="checkbox" class="checkbox"></td>
+      </tr>
+
+      <tr>
+        <td style="display:flex; align-items:center; gap:6px;">
+          <img src="https://static.wikia.nocookie.net/warframe/images/4/4d/Frost.png" alt="Frost" width="50">
+          Frost
+        </td>
+        <td>Classique</td>
+        <td>Boss & fabrication</td>
+        <td>Vor + Lech Kril</td>
+        <td><input type="checkbox" class="checkbox"></td>
+      </tr>
+
+      <!-- Ajoute ici toutes les Warframes classiques, tu peux t’inspirer de cette structure -->
+
+      <!-- Exemples Prime -->
+      <tr>
+        <td style="display:flex; align-items:center; gap:6px;">
+          <img src="https://static.wikia.nocookie.net/warframe/images/d/d3/Excalibur_Prime.png" alt="Excalibur Prime" width="50">
+          Excalibur Prime
+        </td>
+        <td>Prime</td>
+        <td>Reliques du Néant</td>
+        <td>Fissures Void</td>
+        <td><input type="checkbox" class="checkbox"></td>
+      </tr>
+
+      <tr>
+        <td style="display:flex; align-items:center; gap:6px;">
+          <img src="https://static.wikia.nocookie.net/warframe/images/3/37/Volt_Prime.png" alt="Volt Prime" width="50">
+          Volt Prime
+        </td>
+        <td>Prime</td>
+        <td>Reliques du Néant</td>
+        <td>Fissures Void</td>
+        <td><input type="checkbox" class="checkbox"></td>
+      </tr>
+
+      <tr>
+        <td style="display:flex; align-items:center; gap:6px;">
+          <img src="https://static.wikia.nocookie.net/warframe/images/2/2b/Rhino_Prime.png" alt="Rhino Prime" width="50">
+          Rhino Prime
+        </td>
+        <td>Prime</td>
+        <td>Reliques du Néant</td>
+        <td>Fissures Void</td>
+        <td><input type="checkbox" class="checkbox"></td>
+      </tr>
+
+      <!-- Continue d’ajouter toutes les Warframes Prime que tu veux avec le même format -->
+
+    </tbody>
+  </table>
+
+  <script>
+    function filterTable() {
+      const filter = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#warframeTable tbody tr");
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
